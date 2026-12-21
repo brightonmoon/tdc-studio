@@ -2,7 +2,7 @@
 
 > **최종 갱신 일시:** 2026-09-27 20:45 (KST)  
 > **W&B 추적 프로젝트:** `tdc-studio/tdc-learning`  
-> **실행 환경 원칙:** **로컬 학습 지양, Google Colab Cloud GPU (`remote exec`) 기본 적용 (`munhyoungdo@gmail.com`)**
+> **실행 환경 원칙:** **로컬 학습 지양, Google Colab Cloud GPU (`remote exec`) 기본 적용 (`account-a@example.com`)**
 
 ---
 
@@ -61,9 +61,9 @@
 - [x] **1-2. Google Colab GPU 세션 연결 확인**
   - `uv run tdc-studio remote status` 명령 구현 및 세션 탐지 검증 완료.
   - 현재 활성 세션: `[tdc-studio-dti]` (DTA 전용 세션 동작 중 확인).
-  - 다중 계정 체계(4개 계정: `munhyeongdo4@gmail.com` 등)를 통해 쿼터 충돌 없는 ADMET 독립 GPU 세션 분리 가능.
+  - 다중 계정 체계(4개 계정: `account-b@example.com` 등)를 통해 쿼터 충돌 없는 ADMET 독립 GPU 세션 분리 가능.
 - [x] **1-3. W&B 프로젝트 연결 확인**
-  - 프로젝트 URL: `https://wandb.ai/tdc-studio/tdc-learning` (사용자 `munhyoungdo` 연동 정상).
+  - 프로젝트 URL: `https://wandb.ai/tdc-studio/tdc-learning` (연동 정상).
   - 최근 업로드된 ChEMBL HSA 5-태스크(`b0jd5xaz`) 수렴 확인 완료 (Train Loss -2.2459 안정 수렴, Val Loss 0.5434, Lipophilicity R²=0.7069).
 
 ---
@@ -87,7 +87,7 @@
   - 70개 단위/통합 테스트 100% 통과 및 ruff 린트 무결성 검증 완료.
 - [x] **Task A-5: VDss 앵커 5-태스크 DMPNN Graph 모델 원격 Colab GPU 학습**
   - 설정: `configs/config_vdss_graph.yaml` (Primary Task: `vdss_lombardo`, 225개 정식 벤치마크 테스트 세트)
-  - 다중 계정 쿼터 격리: 대기 계정 `munhyeongdo4@gmail.com`으로 원격 GPU 실행 (DTA 세션 무결성 100% 유지)
+  - 다중 계정 쿼터 격리: 대기 계정 `account-b@example.com`으로 원격 GPU 실행 (DTA 세션 무결성 100% 유지)
   - W&B 실행: `xxw7u6ph` (Train Loss 1.3888 -> -2.2204, Best Val R² = **0.5184** 달성)
   - 최종 225개 테스트 세트 지표:
     - **VDss Lombardo**: Test $R^2 = \mathbf{0.4646}$, Pearson $r = \mathbf{0.6830}$, Spearman $\rho = \mathbf{0.7066}$, MAE = $0.363$, RMSE = $0.468$ ($\log_{10}\text{ L/kg}$)
@@ -140,13 +140,13 @@
 ### [Track C] ADMET 타 클러스터 본격 학습 (Colab GPU)
 - [x] **우선순위 재평가 (Priority Reassessment - COMPLETE)**
   - 사용자 비동의 반영: Cluster 1(Caco-2 $R^2=0.7327$, Lipophilicity $R^2=0.7602$ 기달성) 재학습을 지양하고, ADMET의 핵심 병목인 **Cluster 4 (Clearance & T1/2) 및 생체 약동학(PBPK) 파이프라인 연계를 [Priority 1]로 격상**.
-  - Colab 활성 계정: `munhyoungdo@gmail.com` 전환 완료.
+  - Colab 활성 계정: `account-a@example.com` 전환 완료.
 - [x] **Task C-0: 생리학적 PBPK 시뮬레이션 엔진 및 서빙 파이프라인 구축 (COMPLETE)**
   - `tdc_studio/pbpk/engine.py`: $CL_{\text{total}} = \frac{V_{dss} \cdot \ln 2}{t_{1/2}}$, Well-Stirred 간 클리어런스($CL_H$), $E_H$ 추출비, IVIVE 스케일링 구현.
   - `tdc_studio/serving/pbpk_pipeline.py` 및 `/predict/pbpk` FastAPI 엔드포인트 연동. 단위/통합 테스트 100% 통과.
 - [x] **Task C-1: Cluster 4 (Clearance & Half-Life) 생체 연계 MTL 원격 Colab GPU 학습 (COMPLETE)**
-  - 설정: [`configs/config_clearance_mtl.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/ADMET/configs/config_clearance_mtl.yaml)
-  - Colab T4 GPU 실행 완료 (공식 W&B 런: `rf7sv2a8`, 계정: `munhyoungdo@gmail.com`).
+  - 설정: [`configs/config_clearance_mtl.yaml`](../../configs/config_clearance_mtl.yaml)
+  - Colab T4 GPU 실행 완료 (공식 W&B 런: `rf7sv2a8`, 계정: `account-a@example.com`).
   - **테스트 세트 실측 지표**:
     - **`clearance_microsome_az`**: **Spearman $\rho = \mathbf{0.6918}$** (목표 $0.575$ 대폭 초과 달성, $+0.1168$ SOTA 경신), **Pearson $r = \mathbf{0.6046}$**, MAE = $0.369$ ($\log_{10}$)
     - **`half_life_obach`**: **Spearman $\rho = \mathbf{0.5256}$**, **Pearson $r = \mathbf{0.5062}$**, **$R^2 = 0.2233$**, MAE = $0.363$ ($\log_{10}$)
@@ -158,8 +158,8 @@
   - Stage 2 (Carbon-Mangels 3-Substrates Staged Unfreezing 전이 미세조정): 3대 기질 압도적 SOTA 달성 (`cyp2d6_substrate` **0.9928** / ACC 97.7% / MCC +0.952, `cyp2c9_substrate` **0.9638** / ACC 97.0% / MCC +0.912, `cyp3a4_substrate` **0.9130** / ACC 90.2% / MCC +0.800). 기질 평균 ROC-AUC = **0.9565** (+22.6% 도약).
   - 공식 W&B 런: `f9v2gcsr` (Stage 1), `3qihar8z` (Stage 2). 체크포인트: `models/checkpoint_cyp450_stage2/best_model.pt`.
 - [x] **Task C-3: Cluster 5 (hERG 13.4k & DILI & ClinTox) 안전성 방어벽 학습 (COMPLETE)**
-  - 설정: [`configs/config_toxicity_mtl.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/ADMET/configs/config_toxicity_mtl.yaml)
-  - Colab T4 GPU 실행 완료 (공식 W&B 런: `3zc46qjp`, 계정: `munhyoungdo@gmail.com`).
+  - 설정: [`configs/config_toxicity_mtl.yaml`](../../configs/config_toxicity_mtl.yaml)
+  - Colab T4 GPU 실행 완료 (공식 W&B 런: `3zc46qjp`, 계정: `account-a@example.com`).
   - **테스트 세트 실측 지표**:
     - **`dili` (간독성)**: **ROC-AUC = $\mathbf{0.9444}$** (목표 $\ge 0.82$ 대폭 초과 달성, $+12.4\%$ 압도적 SOTA)
     - **`clintox` (임상 실패)**: **ROC-AUC = $\mathbf{0.9739}$** (FDA 임상시험 독성 완벽 방어)
@@ -244,7 +244,7 @@
 | **ADMET 실전** | **Task F-4** | **Cluster 4 (Clearance & Half-life) 생체 연계 학습**<br/>• `half_life_obach`, `clearance_hepatocyte_az`, `clearance_microsome_az` 학습<br/>• Cluster 2의 $f_u$ (PPBR) 및 $V_{\text{dss}}$ 예측값을 생리학적 입력($CL = \frac{V_{\text{dss}} \cdot \ln 2}{t_{1/2}}$)으로 연계 | • 간 클리어런스 및 생체 반감기 정밀 예측<br/>• 생리학 기반 약동학(PBPK) 파이프라인 완성 |
 | **ADMET 실전** | **Task F-5** | **Cluster 5 (hERG Central 306k & DILI) 안전성 방어벽 학습**<br/>• 306k hERG Central 3-Head Multi-Task 학습<br/>• DILI (약물유도간손상) 이진분류 모델 결합 | • hERG ROC-AUC $\ge 0.88$, DILI ROC-AUC $\ge 0.82$<br/>• 초기 독성 스크리닝 필터 확립 |
 | **엔지니어링** | **Task F-6** | **Docker 프로덕션 컨테이너화 및 W&B Model Registry 자동 동기화**<br/>• FastAPI 기반 경량 배포 Dockerfile 작성<br/>• SOTA 모델 아티팩트 자동 버전 태깅 및 CI/CD 롤백 체계 구축 | • 배포 환경 일관성 및 재현성 100% 보장 |
-| **역합성/합성성** | **Task F-7** | **TDC 기반 역합성(Retrosynthesis) 엔진 및 다단계 경로 탐색**<br/>• TDC `RetroSyn (USPTO-50K)` 기반 단일단계 예측 및 순방향 검증<br/>• 상용 시약(Stock) 연계 Retro* A* 다단계 트리 탐색<br/>• `lead_optimizer.py` 실전 합성가능성(Synthesizability) 필터 결합 | • USPTO-50K Top-1 $\ge 55\%$, Top-10 $\ge 88\%$<br/>• 가용 시약 경로 탐색 성공률 $\ge 75\%$<br/>• 상세 명세: [`docs/retrosynthesis/retrosynthesis_todolist.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/retrosynthesis/retrosynthesis_todolist.md) |
+| **역합성/합성성** | **Task F-7** | **TDC 기반 역합성(Retrosynthesis) 엔진 및 다단계 경로 탐색**<br/>• TDC `RetroSyn (USPTO-50K)` 기반 단일단계 예측 및 순방향 검증<br/>• 상용 시약(Stock) 연계 Retro* A* 다단계 트리 탐색<br/>• `lead_optimizer.py` 실전 합성가능성(Synthesizability) 필터 결합 | • USPTO-50K Top-1 $\ge 55\%$, Top-10 $\ge 88\%$<br/>• 가용 시약 경로 탐색 성공률 $\ge 75\%$<br/>• 상세 명세: [`docs/retrosynthesis/retrosynthesis_todolist.md`](../retrosynthesis/retrosynthesis_todolist.md) |
 
 ## 🚨 [긴급 점검 및 조치] 코드 리뷰 발견 핵심 결함 및 패치 완료 (Critical Bugs & Immediate Fixes - COMPLETE)
 
@@ -299,15 +299,15 @@ main 브랜치 전수 정밀 코드 검수(~90개 소스 파일 대상)를 수�
 
 | 대상 | 설정 파일 / 문서 경로 |
 | :--- | :--- |
-| **PPBR / 분포 SOTA 상세 리포트** | [`docs/benchmarks/ppbr_distribution_sota_progress_report.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/benchmarks/ppbr_distribution_sota_progress_report.md) |
-| **Caco-2 SOTA 리포트** | [`docs/benchmarks/caco2_sota_progress_report.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/benchmarks/caco2_sota_progress_report.md) |
-| **DTI Phase B 실행 계획서** | [`docs/dti/dti_phase_b_plan.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/dti/dti_phase_b_plan.md) |
-| **DTI Phase C 백로그 상세** | [`docs/dti/dti_phase_c_todolist.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/dti/dti_phase_c_todolist.md) |
-| **전체 목표 지표 정의** | [`docs/benchmarks/admetlab3_tdc_target_performance.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/benchmarks/admetlab3_tdc_target_performance.md) |
-| **클러스터 아키텍처 가이드** | [`docs/guides/admet_cluster_architectures.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/guides/admet_cluster_architectures.md) |
-| **CYP450 Stage 2 설정** | [`configs/config_cyp450_stage2_substrates.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/configs/config_cyp450_stage2_substrates.yaml) |
-| **DTI Phase C 설정** | [`configs/config_dti_phase_c.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/configs/config_dti_phase_c.yaml) |
-| **ChEMBL HSA 큐레이션 데이터** | [`data/external/chembl_hsa_processed.csv`](file:///C:/Users/xps/orca/workspaces/tdc-studio/data/external/chembl_hsa_processed.csv) |
-| **역합성 기술 조사 보고서** | [`docs/retrosynthesis/technical_survey.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/retrosynthesis/technical_survey.md) |
-| **역합성 실행 TODOLIST** | [`docs/retrosynthesis/retrosynthesis_todolist.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/retrosynthesis/retrosynthesis_todolist.md) |
+| **PPBR / 분포 SOTA 상세 리포트** | [`docs/benchmarks/ppbr_distribution_sota_progress_report.md`](../benchmarks/ppbr_distribution_sota_progress_report.md) |
+| **Caco-2 SOTA 리포트** | [`docs/benchmarks/caco2_sota_progress_report.md`](../benchmarks/caco2_sota_progress_report.md) |
+| **DTI Phase B 실행 계획서** | [`docs/dti/dti_phase_b_plan.md`](../dti/dti_phase_b_plan.md) |
+| **DTI Phase C 백로그 상세** | [`docs/dti/dti_phase_c_todolist.md`](../dti/dti_phase_c_todolist.md) |
+| **전체 목표 지표 정의** | [`docs/benchmarks/admetlab3_tdc_target_performance.md`](../benchmarks/admetlab3_tdc_target_performance.md) |
+| **클러스터 아키텍처 가이드** | [`docs/guides/admet_cluster_architectures.md`](../guides/admet_cluster_architectures.md) |
+| **CYP450 Stage 2 설정** | [`configs/config_cyp450_stage2_substrates.yaml`](../../configs/config_cyp450_stage2_substrates.yaml) |
+| **DTI Phase C 설정** | [`configs/config_dti_phase_c.yaml`](../../configs/config_dti_phase_c.yaml) |
+| **ChEMBL HSA 큐레이션 데이터** | [`data/external/chembl_hsa_processed.csv`](../../data/external/chembl_hsa_processed.csv) |
+| **역합성 기술 조사 보고서** | [`docs/retrosynthesis/technical_survey.md`](../retrosynthesis/technical_survey.md) |
+| **역합성 실행 TODOLIST** | [`docs/retrosynthesis/retrosynthesis_todolist.md`](../retrosynthesis/retrosynthesis_todolist.md) |
 

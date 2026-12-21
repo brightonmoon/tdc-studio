@@ -3,8 +3,8 @@
 > **문서 버전:** v2.0.0 (트렌드 분석 및 보완 전략 반영)  
 > **기준 일자:** 2026-10-01  
 > **브랜치:** `feature/retrosynthesis`  
-> **작업 공간:** [`C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis)  
-> **참조 문서:** [`docs/retrosynthesis/technical_survey.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/docs/retrosynthesis/technical_survey.md), [`docs/retrosynthesis/retrosynthesis_todolist.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/docs/retrosynthesis/retrosynthesis_todolist.md)
+> **작업 공간:** [`tdc-studio/retrosynthesis`](../..)  
+> **참조 문서:** [`docs/retrosynthesis/technical_survey.md`](technical_survey.md), [`docs/retrosynthesis/retrosynthesis_todolist.md`](retrosynthesis_todolist.md)
 
 ---
 
@@ -17,13 +17,13 @@ TDC-Studio의 역합성(Retrosynthesis) 모듈은 Therapeutics Data Commons(TDC)
 | 영역 | 대상 모듈 / 경로 | 진행률 | 현재 상태 | 우선순위 |
 | :--- | :--- | :---: | :--- | :---: |
 | **거버넌스 & 환경** | `feature/retrosynthesis` 격리 브랜치 | **100%** | 독립 브랜치 및 레지스트리 `TaskType.RETROSYN` 등록 완료 | 완료 |
-| **선행 조사 & 설계** | [`docs/retrosynthesis/technical_survey.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/docs/retrosynthesis/technical_survey.md) | **100%** | 핵심 이론, 벤치마크, 아키텍처 초안 수립 완료 (v1.0.0) | 완료 |
-| **Phase 1: 데이터 파이프라인** | [`tdc_studio/data/retrosyn.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tdc_studio/data/retrosyn.py) | **0%** | 미구현 (USPTO-50K 로더, 토크나이저, Mock 셋 대기) | **P0 (최우선)** |
-| **Phase 2: 단일 단계/검증 모델** | [`tdc_studio/models/retrosynthesis/`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tdc_studio/models/retrosynthesis/) | **0%** | 미구현 (하이브리드 Seq2Seq, 룰 엔진, 순방향 검증기) | **P0 (최우선)** |
-| **Phase 3: 시약 재고/다단계 탐색**| [`tdc_studio/retrosynthesis/`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tdc_studio/retrosynthesis/) | **0%** | 미구현 (계층적 Stock, 다목적 Retro*, 경로 시각화) | **P1 (핵심)** |
-| **Phase 4: SOTA 벤치마킹 체계** | [`tdc_studio/evaluation/retro_metrics.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tdc_studio/evaluation/retro_metrics.py) | **0%** | 미구현 (Top-k Exact Match, Round-trip 평가) | **P1 (핵심)** |
-| **Phase 5: Lead Optimizer 결합**| [`tdc_studio/generative/lead_optimizer.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tdc_studio/generative/lead_optimizer.py) | **0%** | 미구현 (3-Tier 계층적 합성성 게이트 필터링) | **P2 (연동)** |
-| **Phase 6: 서빙 API & CLI** | [`tdc_studio/serving/retrosynthesis_pipeline.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tdc_studio/serving/retrosynthesis_pipeline.py) | **0%** | 미구현 (FastAPI `/retrosynthesis/plan`, CLI) | **P2 (배포)** |
+| **선행 조사 & 설계** | [`docs/retrosynthesis/technical_survey.md`](technical_survey.md) | **100%** | 핵심 이론, 벤치마크, 아키텍처 초안 수립 완료 (v1.0.0) | 완료 |
+| **Phase 1: 데이터 파이프라인** | [`tdc_studio/data/retrosyn.py`](../../tdc_studio/data/retrosyn.py) | **0%** | 미구현 (USPTO-50K 로더, 토크나이저, Mock 셋 대기) | **P0 (최우선)** |
+| **Phase 2: 단일 단계/검증 모델** | [`tdc_studio/models/retrosynthesis/`](../../tdc_studio/models/retrosynthesis/) | **0%** | 미구현 (하이브리드 Seq2Seq, 룰 엔진, 순방향 검증기) | **P0 (최우선)** |
+| **Phase 3: 시약 재고/다단계 탐색**| [`tdc_studio/retrosynthesis/`](../../tdc_studio/retrosynthesis/) | **0%** | 미구현 (계층적 Stock, 다목적 Retro*, 경로 시각화) | **P1 (핵심)** |
+| **Phase 4: SOTA 벤치마킹 체계** | [`tdc_studio/evaluation/retro_metrics.py`](../../tdc_studio/evaluation/retro_metrics.py) | **0%** | 미구현 (Top-k Exact Match, Round-trip 평가) | **P1 (핵심)** |
+| **Phase 5: Lead Optimizer 결합**| [`tdc_studio/generative/lead_optimizer.py`](../../tdc_studio/generative/lead_optimizer.py) | **0%** | 미구현 (3-Tier 계층적 합성성 게이트 필터링) | **P2 (연동)** |
+| **Phase 6: 서빙 API & CLI** | [`tdc_studio/serving/retrosynthesis_pipeline.py`](../../tdc_studio/serving/retrosynthesis_pipeline.py) | **0%** | 미구현 (FastAPI `/retrosynthesis/plan`, CLI) | **P2 (배포)** |
 
 > **종합 진단 결과:** 기술 분석 및 설계는 완료되었으나, **실질적 코드 구현 진행률은 0%인 상태**입니다. 현대 AI 트렌드와의 격차를 해소하는 업그레이드 전략을 반영하여 즉시 구현에 착수해야 합니다.
 
@@ -57,7 +57,7 @@ TDC-Studio의 역합성(Retrosynthesis) 모듈은 Therapeutics Data Commons(TDC)
 
 ## 2. 기존 계획의 한계점 (Gaps) 및 전략적 보완책 (Enhancements)
 
-기존 v1.0.0 계획서([`docs/retrosynthesis/technical_survey.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/docs/retrosynthesis/technical_survey.md) & [`docs/retrosynthesis/retrosynthesis_todolist.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/docs/retrosynthesis/retrosynthesis_todolist.md))의 문제점과 이를 극복할 보완책은 다음과 같습니다:
+기존 v1.0.0 계획서([`docs/retrosynthesis/technical_survey.md`](technical_survey.md) & [`docs/retrosynthesis/retrosynthesis_todolist.md`](retrosynthesis_todolist.md))의 문제점과 이를 극복할 보완책은 다음과 같습니다:
 
 ```mermaid
 flowchart TD

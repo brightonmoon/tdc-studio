@@ -3,7 +3,7 @@
 > **프로젝트:** `brightonmoon/ADMET` (TDC-Studio)  
 > **작성 일자:** 2026-09-30  
 > **문헌 및 벤치마크 기준:** Therapeutics Data Commons (TDC), ADMETlab 3.0 (*NAR* 2024), Receptor.AI TDC Leaderboard Audit (*bioRxiv/JCIM* 2026), OpenADMET-ExpansionRx Blind Challenge (2025–2026)  
-> **실행 환경:** Python 3.11 (UV) / Google Colab Cloud GPU (`munhyoungdo@gmail.com`) / W&B (`tdc-studio/tdc-learning`)  
+> **실행 환경:** Python 3.11 (UV) / Google Colab Cloud GPU (`account-a@example.com`) / W&B (`tdc-studio/tdc-learning`)  
 
 ---
 
@@ -148,8 +148,8 @@ flowchart TD
 
 ### 실행 명령 및 프로토콜:
 ```powershell
-# 1. Colab 계정 활성화 (전용 계정: munhyoungdo@gmail.com)
-powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use munhyoungdo@gmail.com
+# 1. Colab 계정 활성화 (전용 계정: account-a@example.com)
+powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use account-a@example.com
 
 # 2. hERG 2-Stage 학습 실행 (T4 / A100 GPU)
 powershell -ExecutionPolicy Bypass -File .\scripts\colab_exec.ps1 -Session tdc-studio-safety -FilePath deploy\train_herg_2stage.py

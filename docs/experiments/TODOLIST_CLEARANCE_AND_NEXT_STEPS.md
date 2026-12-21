@@ -21,8 +21,8 @@
    - Colab VM 내부에서 일반 `pip install --upgrade`는 PyTorch 의존성 트리 전체를 재탐색하여 10분(600초) 이상 소요됩니다.
    - 반면 VM 내부 사전 설치된 `uv pip install --system` 또는 개별 패키지 `colab install`을 활용하면 수 초 내에 즉시 설치가 완료됩니다.
 3. **Colab 세션 계정 상태**
-   - `munhyeongdo4@gmail.com`: 무료 GPU 일일 할당량 소진 (`TooManyAssignmentsError`).
-   - `20172417@gm.hannam.ac.kr`: 신규 세션 생성 완료 (`sota-training` / `gpu-t4-s-kkb-usw1b2-3ef9zw50xqj76`).
+   - `account-b@example.com`: 무료 GPU 일일 할당량 소진 (`TooManyAssignmentsError`).
+   - `account-c@example.com`: 신규 세션 생성 완료 (`sota-training` / `gpu-t4-s-kkb-usw1b2-3ef9zw50xqj76`).
 
 ---
 

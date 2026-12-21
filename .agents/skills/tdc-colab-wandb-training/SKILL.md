@@ -18,13 +18,13 @@ All AI agents must strictly abide by the following constraints:
    - ⭕ Local execution is permitted **ONLY** for `--dry-run --local` (1-step forward pass sanity check).
 2. **NO Arbitrary Pipeline Rewriting (학습 프로세스 임의 변조 금지)**:
    - ❌ **NEVER** write ad-hoc training scripts or invent new dataset loaders.
-   - ⭕ Always use declarative configs under `configs/` and the standardized pipeline orchestrator [`scripts/run_training_pipeline.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/scripts/run_training_pipeline.py).
+   - ⭕ Always use declarative configs under `configs/` and the standardized pipeline orchestrator [`scripts/run_training_pipeline.py`](../../../scripts/run_training_pipeline.py).
 3. **NO Unmonitored Runs (W&B 모니터링 누락 금지)**:
    - ❌ **NEVER** trigger unmonitored training runs without active W&B logging.
    - ⭕ Always verify W&B authentication and provide the user with the direct W&B Run URL.
 4. **NO Orphaned Remote Artifacts (체크포인트 방치 금지)**:
    - ❌ **NEVER** finish a training task without synchronizing model checkpoints back to the local repository.
-   - ⭕ Always execute [`scripts/sync_wandb_models.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/scripts/sync_wandb_models.py) to download SOTA artifacts into `models/export/`.
+   - ⭕ Always execute [`scripts/sync_wandb_models.py`](../../../scripts/sync_wandb_models.py) to download SOTA artifacts into `models/export/`.
 
 ---
 
@@ -88,7 +88,7 @@ uv run tdc-studio train --config <CONFIG_PATH> --dry-run --local
 ### Phase 3 & 4: Remote Colab GPU Dispatch & Real-Time Monitoring
 
 #### Preferred Path: One-Click Standardized Pipeline Runner
-Use [`scripts/run_training_pipeline.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/scripts/run_training_pipeline.py) which automatically executes Phase 1 through Phase 5 atomically:
+Use [`scripts/run_training_pipeline.py`](../../../scripts/run_training_pipeline.py) which automatically executes Phase 1 through Phase 5 atomically:
 
 ```bash
 # Auto-detect active session, run dry-run, dispatch to Colab, monitor, and sync artifacts
@@ -155,7 +155,7 @@ When Google Colab displays quota limits:
 .\scripts\colab_switch.ps1 list
 
 # 2. Switch to backup account
-.\scripts\colab_switch.ps1 use munhyoungdo@gmail.com
+.\scripts\colab_switch.ps1 use account-a@example.com
 
 # 3. Or use --auto-switch flag with ColabRunner
 uv run tdc-studio remote run --gpu T4 --auto-switch --command "tdc-studio train --config configs/config.yaml"

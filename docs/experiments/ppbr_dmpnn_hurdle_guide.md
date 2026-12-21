@@ -22,12 +22,12 @@
 ## 2. 파일 및 환경 구성
 | 파일 경로 | 설명 |
 | :--- | :--- |
-| [`configs/config_ppbr_dmpnn_hurdle.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/configs/config_ppbr_dmpnn_hurdle.yaml) | 모델 하이퍼파라미터, 손실 가중치, 학습/추적 설정 |
-| [`tdc_studio/models/graph/dmpnn_hurdle.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/models/graph/dmpnn_hurdle.py) | Two-Stage Hurdle D-MPNN 모델 클래스 |
-| [`tdc_studio/models/loss/hurdle_loss.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/models/loss/hurdle_loss.py) | Gate BCE + High MSE + Weighted Low MSE + Mixture MSE 손실 함수 |
-| [`data/external/ppbr_augmented_train_combined.csv`](file:///C:/Users/xps/orca/workspaces/tdc-studio/data/external/ppbr_augmented_train_combined.csv) | ChEMBL 저결합 데이터가 결합된 무누수 훈련 세트 (2,344건) |
-| [`deploy/train_ppbr_hurdle.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/deploy/train_ppbr_hurdle.py) | 로컬 및 Colab GPU 환경 공용 학습/평가/체크포인트 스크립트 |
-| [`models/export/ppbr_dmpnn_hurdle/`](file:///C:/Users/xps/orca/workspaces/tdc-studio/models/export/ppbr_dmpnn_hurdle/) | 최적 가중치(`best_model.pt`) 및 최종 벤치마크 요약(`evaluation_summary.json`) 저장 디렉터리 |
+| [`configs/config_ppbr_dmpnn_hurdle.yaml`](../../configs/config_ppbr_dmpnn_hurdle.yaml) | 모델 하이퍼파라미터, 손실 가중치, 학습/추적 설정 |
+| [`tdc_studio/models/graph/dmpnn_hurdle.py`](../../tdc_studio/models/graph/dmpnn_hurdle.py) | Two-Stage Hurdle D-MPNN 모델 클래스 |
+| [`tdc_studio/models/loss/hurdle_loss.py`](../../tdc_studio/models/loss/hurdle_loss.py) | Gate BCE + High MSE + Weighted Low MSE + Mixture MSE 손실 함수 |
+| [`data/external/ppbr_augmented_train_combined.csv`](../../data/external/ppbr_augmented_train_combined.csv) | ChEMBL 저결합 데이터가 결합된 무누수 훈련 세트 (2,344건) |
+| [`deploy/train_ppbr_hurdle.py`](../../deploy/train_ppbr_hurdle.py) | 로컬 및 Colab GPU 환경 공용 학습/평가/체크포인트 스크립트 |
+| [`models/export/ppbr_dmpnn_hurdle/`](../../models/export/ppbr_dmpnn_hurdle/) | 최적 가중치(`best_model.pt`) 및 최종 벤치마크 요약(`evaluation_summary.json`) 저장 디렉터리 |
 
 ---
 

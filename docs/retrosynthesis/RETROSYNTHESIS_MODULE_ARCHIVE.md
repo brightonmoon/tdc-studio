@@ -5,9 +5,9 @@
 > **기준 브랜치:** `main` (커밋: `6b3134c`)  
 > **작성 모듈:** `tdc_studio.retrosynthesis`, `tdc_studio.models.retrosynthesis`, `tdc_studio.serving`  
 > **관련 문서:**  
-> - [`docs/retrosynthesis/retrosynthesis_master_work_plan.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/retrosynthesis/retrosynthesis_master_work_plan.md)  
-> - [`docs/retrosynthesis/technical_survey.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/retrosynthesis/technical_survey.md)  
-> - [`docs/retrosynthesis/retrosynthesis_todolist.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/docs/retrosynthesis/retrosynthesis_todolist.md)
+> - [`docs/retrosynthesis/retrosynthesis_master_work_plan.md`](retrosynthesis_master_work_plan.md)  
+> - [`docs/retrosynthesis/technical_survey.md`](technical_survey.md)  
+> - [`docs/retrosynthesis/retrosynthesis_todolist.md`](retrosynthesis_todolist.md)
 
 ---
 
@@ -121,7 +121,7 @@ $$Score = w_{solved} \cdot \mathbf{1}_{\{solved\}} + w_{yield} \cdot \left(\frac
 
 ## 4. 웹 대시보드 통합 기능 (Web Dashboard Integration)
 
-[`tdc_studio/serving/dashboard_html.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/serving/dashboard_html.py)에 구축된 **Retrosynthesis Studio**는 웹 기반의 제약 특화 UI를 제공합니다:
+[`tdc_studio/serving/dashboard_html.py`](../../tdc_studio/serving/dashboard_html.py)에 구축된 **Retrosynthesis Studio**는 웹 기반의 제약 특화 UI를 제공합니다:
 
 1. **상단 네비게이션:** `[🧪 ADMET & PBPK]`, `[🎯 DTI Affinity]`, `[🧭 Retrosynthesis Studio]` 빠른 이동 탭.
 2. **파라미터 제어 패널:**

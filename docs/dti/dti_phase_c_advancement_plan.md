@@ -2,8 +2,8 @@
 
 > **문서 버전**: v1.0.0  
 > **작성 일자**: 2026-09-27  
-> **대상 계정**: Google Colab (`munhyeongdo4@gmail.com`)  
-> **기준 문서**: [`docs/dti/dti_phase_c_todolist.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/docs/dti/dti_phase_c_todolist.md)  
+> **대상 계정**: Google Colab (`account-b@example.com`)  
+> **기준 문서**: [`docs/dti/dti_phase_c_todolist.md`](dti_phase_c_todolist.md)  
 > **상태**: 🚀 실행 계획 확정 (Ready for Implementation)
 
 ---
@@ -173,13 +173,13 @@ class MaskedMSELoss(nn.Module):
 
 ---
 
-## 3. Google Colab 환경 운영 계획 (`munhyeongdo4@gmail.com`)
+## 3. Google Colab 환경 운영 계획 (`account-b@example.com`)
 
 ### 3.1 계정 인증 및 토큰 활성화 확인
-본 환경의 Colab 스위처 유틸리티를 통해 `munhyeongdo4@gmail.com` 계정이 등록되어 있으며, CLI 토큰 활성화가 완료되어 있습니다.
+본 환경의 Colab 스위처 유틸리티를 통해 `account-b@example.com` 계정이 등록되어 있으며, CLI 토큰 활성화가 완료되어 있습니다.
 ```powershell
 # 계정 스위칭 및 상태 확인
-powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use munhyeongdo4@gmail.com
+powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use account-b@example.com
 colab sessions
 ```
 
@@ -212,7 +212,7 @@ colab sessions
   - Multi-Task Head 3차원 예측 및 Masked Loss 역전파 기울기 흐름 검증.
 
 ### Phase 3: Colab Staged Fine-Tuning 실행 (Task F-1 + Task F-2) (Day 2)
-- [ ] Colab 계정 `munhyeongdo4@gmail.com` 세션 개설 (`colab new -g t4` 또는 A100).
+- [ ] Colab 계정 `account-b@example.com` 세션 개설 (`colab new -g t4` 또는 A100).
 - [ ] `deploy/train_dti_phase_c_staged.py` 원격 실행.
 - [ ] Stage 1 (Epoch 1~6 Warmup) $\to$ Stage 2 (Epoch 7~20 ChemBERTa Top-2 Tuning, LR=2e-6, Decay=0.05).
 - [ ] Cold-Drug CI $\ge 0.77 \sim 0.78$ 달성 여부 실시간 로깅 및 체크포인트 보관.

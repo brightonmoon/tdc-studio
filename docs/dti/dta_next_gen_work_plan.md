@@ -38,29 +38,29 @@ gantt
 ### 📌 Sprint 1: P0 긴급 과제 — 신뢰성 및 CLI 표준화 (Day 1 ~ Day 4)
 
 #### [Task 1.1] $O(N \log N)$ 고속 무손실 Concordance Index 교체
-- **배경 및 목적**: 현재 [`tdc_studio/evaluation/evaluator.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/evaluation/evaluator.py#L173-L178)의 2,000건 임의 샘플링 로직을 전면 제거하여, BindingDB Kd Cold-Drug 테스트셋(10,356건) 전수를 1초 이내에 정확히 평가하고 TDC 공식 벤치마크 점수와 완벽 정렬.
+- **배경 및 목적**: 현재 [`tdc_studio/evaluation/evaluator.py`](../../tdc_studio/evaluation/evaluator.py#L173-L178)의 2,000건 임의 샘플링 로직을 전면 제거하여, BindingDB Kd Cold-Drug 테스트셋(10,356건) 전수를 1초 이내에 정확히 평가하고 TDC 공식 벤치마크 점수와 완벽 정렬.
 - **수행 작업**:
   1. `lifelines.utils.concordance_index` 및 `tdc.Evaluator('c-index')` 우선 호출 분기 구현.
   2. 서드파티 의존성 실패 시 대비: Binary Indexed Tree(Fenwick Tree) 기반 $O(N \log N)$ 순수 NumPy 알고리즘 내재화.
   3. `tests/test_evaluator.py`에 $N=10,000$ 텐서에 대한 벤치마크 속도 및 정밀도 검증 테스트 추가.
 - **수정 대상 파일**:
-  - [`tdc_studio/evaluation/evaluator.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/evaluation/evaluator.py)
-  - [`tests/test_evaluator.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tests/test_evaluator.py)
+  - [`tdc_studio/evaluation/evaluator.py`](../../tdc_studio/evaluation/evaluator.py)
+  - [`tests/test_evaluator.py`](../../tests/test_evaluator.py)
 - **완료 기준(DoD)**:
   - 10,000개 샘플 기준 연산 시간 < 0.3초.
   - 서브샘플링 코드 완전 제거, 일관된 결정론적(Deterministic) 점수 출력.
 
 #### [Task 1.2] 메인 CLI 및 DTI YAML 설정 스키마 단일화
-- **배경 및 목적**: [`configs/config_dti_phase_c.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/configs/config_dti_phase_c.yaml)과 [`tdc_studio/cli.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/cli.py#L117)의 키 불일치(`dataset` vs `data`)를 해소하고, `tdc-studio train` 하나로 DTI/DTA 모델 학습, 검증, 체크포인트 저장을 완결.
+- **배경 및 목적**: [`configs/config_dti_phase_c.yaml`](../../configs/config_dti_phase_c.yaml)과 [`tdc_studio/cli.py`](../../tdc_studio/cli.py#L117)의 키 불일치(`dataset` vs `data`)를 해소하고, `tdc-studio train` 하나로 DTI/DTA 모델 학습, 검증, 체크포인트 저장을 완결.
 - **수행 작업**:
   1. `configs/config_dti_*.yaml` 파일들을 ADMET 표준과 동일하게 최상위 `data:` 블록 체계로 정규화 (`dataset:` 하위 호환 매핑 포함).
-  2. [`tdc_studio/cli.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/cli.py)의 `train` 커맨드에 `task_type in ("dta", "multi_dta")` 전용 평가 루프 및 W&B 메트릭 로깅 추가.
+  2. [`tdc_studio/cli.py`](../../tdc_studio/cli.py)의 `train` 커맨드에 `task_type in ("dta", "multi_dta")` 전용 평가 루프 및 W&B 메트릭 로깅 추가.
   3. `deploy/train_dti_phase_c.py`의 핵심 Staged Training 루프를 CLI 옵션(`--staged / --stage2-epoch`)으로 흡수.
 - **수정 대상 파일**:
-  - [`tdc_studio/cli.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/cli.py)
-  - [`configs/config_dti_phase_a.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/configs/config_dti_phase_a.yaml)
-  - [`configs/config_dti_phase_c.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/configs/config_dti_phase_c.yaml)
-  - [`tests/test_cli_pipeline.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tests/test_cli_pipeline.py)
+  - [`tdc_studio/cli.py`](../../tdc_studio/cli.py)
+  - [`configs/config_dti_phase_a.yaml`](../../configs/config_dti_phase_a.yaml)
+  - [`configs/config_dti_phase_c.yaml`](../../configs/config_dti_phase_c.yaml)
+  - [`tests/test_cli_pipeline.py`](../../tests/test_cli_pipeline.py)
 - **완료 기준(DoD)**:
   - `tdc-studio train --local --config configs/config_dti_phase_c.yaml --dry-run` 무결성 통과.
 
@@ -71,16 +71,16 @@ gantt
 #### [Task 2.1] TDC 글로벌 벤치마크(DAVIS, KIBA) 및 3대 분할 지원
 - **배경 및 목적**: 키나제 선택성 글로벌 기준인 DAVIS와 대규모 어세이 집합인 KIBA를 데이터 파이프라인에 편입하고, Cold-Drug 외에 Cold-Protein, Dual-Cold 분할 평가 체계 구축.
 - **수행 작업**:
-  1. [`tdc_studio/data/multi_pred.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/data/multi_pred.py)에 DAVIS 및 KIBA 전용 TDC API 래퍼 및 스케일러 연동:
+  1. [`tdc_studio/data/multi_pred.py`](../../tdc_studio/data/multi_pred.py)에 DAVIS 및 KIBA 전용 TDC API 래퍼 및 스케일러 연동:
      - DAVIS: $pK_d = -\log_{10}(\text{nM} \times 10^{-9})$
      - KIBA: KIBA score (낮을수록 높은 친화도) 표준화
   2. TDC 분할 방식 `cold_protein` 및 `dual_cold`(신규 약물-신규 단백질 동시 분할) 알고리즘 구현.
   3. `configs/data/dta_davis.yaml` 및 `configs/data/dta_kiba.yaml` 설정 파일 생성.
 - **수정 대상 파일**:
-  - [`tdc_studio/data/multi_pred.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/data/multi_pred.py)
+  - [`tdc_studio/data/multi_pred.py`](../../tdc_studio/data/multi_pred.py)
   - `configs/data/dta_davis.yaml` (신규)
   - `configs/data/dta_kiba.yaml` (신규)
-  - [`tests/test_data_pipeline.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tests/test_data_pipeline.py)
+  - [`tests/test_data_pipeline.py`](../../tests/test_data_pipeline.py)
 - **완료 기준(DoD)**:
   - DAVIS(Cold-Protein CI $\ge 0.85$), KIBA(Cold-Drug CI $\ge 0.78$) 단위 테스트 통과.
 
@@ -92,7 +92,7 @@ gantt
   3. 구조 정보가 없는 서열의 경우 ESM-2 어텐션 기반 자가 포켓 예측(Self-Attention Pocket Heuristic) 폴백 로직 내장.
 - **신규 생성/수정 파일**:
   - `tdc_studio/features/pocket_extractor.py` (신규)
-  - [`tdc_studio/data/transforms.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/data/transforms.py)
+  - [`tdc_studio/data/transforms.py`](../../tdc_studio/data/transforms.py)
   - `tests/test_pocket_extractor.py` (신규)
 - **완료 기준(DoD)**:
   - 대표 암 표적 키나제(EGFR, BRAF 등) 대상 포켓 잔기 추출 정확도 검증 완료.
@@ -104,14 +104,14 @@ gantt
 #### [Task 3.1] Pocket-Guided 3D Cross-Attention Fusion 아키텍처
 - **배경 및 목적**: 전장 서열 대신 128~256개 포켓 잔기만을 집중 처리하여 상호작용 신호대잡음비(SNR)를 극대화하고 연산 복잡도를 대폭 감축.
 - **수행 작업**:
-  1. [`tdc_studio/models/dti/fusion.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/models/dti/fusion.py)에 `PocketCrossAttentionFusion` 클래스 구현:
+  1. [`tdc_studio/models/dti/fusion.py`](../../tdc_studio/models/dti/fusion.py)에 `PocketCrossAttentionFusion` 클래스 구현:
      - 3차원 유클리드 거리 행렬을 어텐션 바이어스로 주입하는 Distance-aware Multi-Head Attention 구현:
        $$\text{Attention}(Q, K, V) = \text{Softmax}\left(\frac{QK^T}{\sqrt{d}} - \gamma \cdot \mathbf{D}_{3D}\right) V$$
   2. 2D Contact Map 추출 시 3D 거리 기반 접촉 타당성 검증(False-Positive 제거).
 - **수정 대상 파일**:
-  - [`tdc_studio/models/dti/fusion.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/models/dti/fusion.py)
-  - [`tdc_studio/models/dti/dta_model.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/models/dti/dta_model.py)
-  - [`tdc_studio/serving/xai_utils.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/serving/xai_utils.py)
+  - [`tdc_studio/models/dti/fusion.py`](../../tdc_studio/models/dti/fusion.py)
+  - [`tdc_studio/models/dti/dta_model.py`](../../tdc_studio/models/dti/dta_model.py)
+  - [`tdc_studio/serving/xai_utils.py`](../../tdc_studio/serving/xai_utils.py)
 - **완료 기준(DoD)**:
   - 기존 1,024 길이 대비 Forward/Backward 시간 8배 이상 단축.
   - Cold-Drug CI $\ge 0.78$ 달성.
@@ -122,7 +122,7 @@ gantt
   1. RDKit ETKDGv3로 빠른 3D Conformation 생성 후 Uni-Mol 인코더 투영.
   2. 2D Directed Message Passing(DMPNN)의 골격 불변 표현과 Uni-Mol 3D 입체 표현을 융합한 `DualModalDrugEncoder` 구현.
 - **신규/수정 파일**:
-  - [`tdc_studio/models/dti/pretrained_encoders.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/models/dti/pretrained_encoders.py)
+  - [`tdc_studio/models/dti/pretrained_encoders.py`](../../tdc_studio/models/dti/pretrained_encoders.py)
   - `tests/test_unimol_encoder.py` (신규)
 - **완료 기준(DoD)**:
   - Staged 미세조정 시 Cold-Drug Test 성능 저하 현상 해소 확인.
@@ -134,7 +134,7 @@ gantt
   2. HuggingFace `peft` 라이브러리를 연동하여 ESM-2 상위 어텐션 레이어에 LoRA 어댑터(Rank=8, Alpha=16) 부착.
   3. Colab T4 환경 전용 배치 크기(16) 및 Gradient Accumulation(2회) 스크립트 구성.
 - **수정 대상 파일**:
-  - [`tdc_studio/models/dti/pretrained_encoders.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/models/dti/pretrained_encoders.py)
+  - [`tdc_studio/models/dti/pretrained_encoders.py`](../../tdc_studio/models/dti/pretrained_encoders.py)
   - `configs/config_dti_phase_d_esm650m.yaml` (신규)
 
 ---
@@ -145,38 +145,38 @@ gantt
 - **배경 및 목적**: 실제 스크리닝 의사결정을 위해 점 추정치 외에 통계적으로 엄밀한 95% 신뢰 구간 및 적용 가능 도메인(Applicability Domain) 판정 제공.
 - **수행 작업**:
   1. Calibration 데이터셋 잔차 기반 Split Conformal Prediction 클래스 작성 (`tdc_studio/evaluation/conformal.py`).
-  2. [`DTIInferencePipeline`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/serving/pipeline.py#L93)에 `predict_affinity_with_uncertainty` 메서드 추가:
+  2. [`DTIInferencePipeline`](../../tdc_studio/serving/pipeline.py#L93)에 `predict_affinity_with_uncertainty` 메서드 추가:
      - 반환값: `pkd_mean`, `pkd_lower_95`, `pkd_upper_95`, `uncertainty_score`, `is_in_domain`
-  3. FastAPI 엔드포인트 [`/predict/dti`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/serving/app.py#L602) 및 `/predict/dti/multi`에 UQ 필드 직렬화 반영.
+  3. FastAPI 엔드포인트 [`/predict/dti`](../../tdc_studio/serving/app.py#L602) 및 `/predict/dti/multi`에 UQ 필드 직렬화 반영.
 - **수정 대상 파일**:
   - `tdc_studio/evaluation/conformal.py` (신규)
-  - [`tdc_studio/serving/pipeline.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/serving/pipeline.py)
-  - [`tdc_studio/serving/schema.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/serving/schema.py)
-  - [`tdc_studio/serving/app.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/serving/app.py)
+  - [`tdc_studio/serving/pipeline.py`](../../tdc_studio/serving/pipeline.py)
+  - [`tdc_studio/serving/schema.py`](../../tdc_studio/serving/schema.py)
+  - [`tdc_studio/serving/app.py`](../../tdc_studio/serving/app.py)
 
 #### [Task 4.2] DTA-ADMET-PBPK 폐루프 Lead Optimization 결합
 - **배경 및 목적**: 타깃 결합력 향상과 심장독성/간독성 회피, 생체 이용률 극대화를 동시에 만족하는 완전 자동화 분자 진화 최적화 루프 완결.
 - **수행 작업**:
-  1. [`LeadOptimizer`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/generative/lead_optimizer.py)에 타깃 단백질 서열을 수용하는 다목적 적합도 함수(Multi-Objective Fitness) 연동.
+  1. [`LeadOptimizer`](../../tdc_studio/generative/lead_optimizer.py)에 타깃 단백질 서열을 수용하는 다목적 적합도 함수(Multi-Objective Fitness) 연동.
   2. 복합 보상 함수(Composite Reward):
      $$\text{Reward} = pK_d(\text{DTA}) - 2.0 \cdot P(\text{hERG}) - 1.5 \cdot P(\text{DILI}) + 0.5 \cdot F(\text{PBPK}) - \text{Penalty}(\text{SA})$$
   3. 변이 분자 생성 후 서빙 파이프라인을 통한 자동 스코어링 및 Pareto Frontier 리포트 출력.
 - **수정 대상 파일**:
-  - [`tdc_studio/generative/lead_optimizer.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tdc_studio/generative/lead_optimizer.py)
-  - [`tests/test_generative_optimizer.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/greenling/tests/test_generative_optimizer.py)
+  - [`tdc_studio/generative/lead_optimizer.py`](../../tdc_studio/generative/lead_optimizer.py)
+  - [`tests/test_generative_optimizer.py`](../../tests/test_generative_optimizer.py)
 
 ---
 
 ## 3. 리소스 및 실행 환경 관리 전략 (Google Colab)
 
 1. **계정 및 세션 운영**:
-   - 주 실행 계정: `munhyeongdo4@gmail.com`
+   - 주 실행 계정: `account-b@example.com`
    - 세션 분리:
      - `dti-fast-s1`: Sprint 1 & 2 로컬/CPU 기반 단위 테스트 및 파이프라인 검증
      - `dti-gpu-train`: Sprint 3 & 4 Colab GPU (Tesla T4 16GB / A100) 대규모 학습
    - 스위칭 및 자원 정리 명령어:
      ```powershell
-     powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use munhyeongdo4@gmail.com
+     powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use account-b@example.com
      powershell -ExecutionPolicy Bypass -File .\scripts\colab_cleanup.ps1 -Prune
      ```
 
@@ -203,7 +203,7 @@ gantt
 
 ## 5. 실증 및 배포 검증 완료 현황 (2026-10-01)
 
-- **검증 환경**: Google Colab 계정 `munhyeongdo4@gmail.com` (Tesla T4 GPU 인스턴스)
+- **검증 환경**: Google Colab 계정 `account-b@example.com` (Tesla T4 GPU 인스턴스)
 - **로컬 테스트 스위트**: 151개 테스트 전수 통과 (`pytest tests/`, Pass Rate 100%)
 - **원격 실증 스위트 (`deploy/colab_dta_verification.py`) 결과**:
   1. **Fast C-Index**: $N=10,000$ 전수 산출 74.41 ms (DoD < 300 ms 충족, Score: 0.9169)

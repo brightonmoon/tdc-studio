@@ -57,7 +57,7 @@ uv run tdc-studio remote run --gpu a100 --command "tdc-studio tune --config conf
 
 ### (3) 백그라운드 구동 프로세스
 1. `colab run --gpu=a100` 명령이 클라우드 VM을 즉시 프로비저닝합니다.
-2. VM 내부에서 [`deploy/colab_bootstrap.sh`](file:///C:/Users/xps/orca/workspaces/tdc-studio/deploy/colab_bootstrap.sh)가 실행되어 `uv`를 통해 의존성을 고속 동기화합니다.
+2. VM 내부에서 [`deploy/colab_bootstrap.sh`](../deploy/colab_bootstrap.sh)가 실행되어 `uv`를 통해 의존성을 고속 동기화합니다.
 3. 지정된 학습/튜닝 태스크가 수행되며 메트릭이 W&B로 실시간 스트리밍됩니다.
 4. 작업이 끝나면 VM이 자동으로 종료(Release)되어 요금이 과다 청구되지 않습니다.
 

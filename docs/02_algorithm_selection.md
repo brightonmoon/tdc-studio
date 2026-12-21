@@ -74,7 +74,7 @@ TDC(Therapeutics Data Commons)의 생물학적/화학적 데이터는 태스크 
 
 ## 4. 손실 함수(Loss Strategy) 자동 매핑 원리
 
-TDC-Studio의 모든 모델은 [`BaseTherapeuticsModel`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/models/base.py)을 상속받아 태스크 타입에 따라 손실 함수를 동적으로 설정합니다:
+TDC-Studio의 모든 모델은 [`BaseTherapeuticsModel`](../tdc_studio/models/base.py)을 상속받아 태스크 타입에 따라 손실 함수를 동적으로 설정합니다:
 
 ```python
 # Task Type에 따라 Criterion 자동 분기

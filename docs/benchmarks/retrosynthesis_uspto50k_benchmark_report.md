@@ -5,8 +5,8 @@
 > **Benchmark Dataset:** Therapeutics Data Commons (`RetroSyn USPTO-50K`)  
 > **Evaluation Engine:** `TDC-Studio Retrosynthesis Module` (`tdc_studio.retrosynthesis`)  
 > **Execution Environment:** NVIDIA Tesla T4 GPU via Google Colab (`colab-cli`) & Local Cross-Platform Orchestrator  
-> **Checkpoint Artifact:** [`models/retrosynthesis/seq2seq_retro_uspto50k.pt`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/models/retrosynthesis/seq2seq_retro_uspto50k.pt)  
-> **Structured Metrics:** [`models/retrosynthesis/benchmark_summary.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/models/retrosynthesis/benchmark_summary.yaml)  
+> **Checkpoint Artifact:** [`models/retrosynthesis/seq2seq_retro_uspto50k.pt`](../../models/retrosynthesis/seq2seq_retro_uspto50k.pt)  
+> **Structured Metrics:** [`models/retrosynthesis/benchmark_summary.yaml`](../../models/retrosynthesis/benchmark_summary.yaml)  
 
 ---
 
@@ -191,12 +191,12 @@ All benchmark metrics, models, and data loaders have been verified under automat
 
 | Test File | Covered Functionality | Test Count | Result |
 | :--- | :--- | :---: | :---: |
-| [`tests/test_retrosyn_data.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retrosyn_data.py) | DataModule, Tokenizer, Atom-mapping stripping | 7 | **PASS (100%)** |
-| [`tests/test_retro_models.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_models.py) | Seq2Seq forward, Rule policy, Forward verifier, Yield | 6 | **PASS (100%)** |
-| [`tests/test_retro_metrics.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_metrics.py) | Top-k exact match, SMILES validity rate, Route evaluation | 4 | **PASS (100%)** |
-| [`tests/test_retro_planner.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_planner.py) | Multi-step Retro\* search, stock indexing, Mermaid renderer | 4 | **PASS (100%)** |
-| [`tests/test_retro_serving.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_serving.py) | FastAPI `/retrosynthesis/*` request/response schemas | 2 | **PASS (100%)** |
-| [`tests/test_retro_top_k.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_top_k.py) | Top-K alternative routes, banned reagents, Pareto ranking | 8 | **PASS (100%)** |
+| [`tests/test_retrosyn_data.py`](../../tests/test_retrosyn_data.py) | DataModule, Tokenizer, Atom-mapping stripping | 7 | **PASS (100%)** |
+| [`tests/test_retro_models.py`](../../tests/test_retro_models.py) | Seq2Seq forward, Rule policy, Forward verifier, Yield | 6 | **PASS (100%)** |
+| [`tests/test_retro_metrics.py`](../../tests/test_retro_metrics.py) | Top-k exact match, SMILES validity rate, Route evaluation | 4 | **PASS (100%)** |
+| [`tests/test_retro_planner.py`](../../tests/test_retro_planner.py) | Multi-step Retro\* search, stock indexing, Mermaid renderer | 4 | **PASS (100%)** |
+| [`tests/test_retro_serving.py`](../../tests/test_retro_serving.py) | FastAPI `/retrosynthesis/*` request/response schemas | 2 | **PASS (100%)** |
+| [`tests/test_retro_top_k.py`](../../tests/test_retro_top_k.py) | Top-K alternative routes, banned reagents, Pareto ranking | 8 | **PASS (100%)** |
 | **Total** | **Full Retrosynthesis Test Suite** | **31** | **31 / 31 (100% Pass)** |
 
 ---

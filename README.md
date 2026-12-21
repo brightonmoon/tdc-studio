@@ -8,7 +8,7 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/downloads/release/python-3110/)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg?style=flat)](https://github.com/astral-sh/ruff)
-[![Tests: 215 Passed](https://img.shields.io/badge/tests-215%20passed-22c55e.svg?style=flat&logo=pytest&logoColor=white)](tests/)
+[![Tests: 283 Passed](https://img.shields.io/badge/tests-283%20passed-22c55e.svg?style=flat&logo=pytest&logoColor=white)](tests/)
 [![MCP Server: FastMCP 2.3](https://img.shields.io/badge/MCP%20Server-Standard%20v2.3-blueviolet.svg?style=flat&logo=anthropic&logoColor=white)](tdc_studio/mcp/)
 [![Google Colab](https://img.shields.io/badge/Cloud%20GPU-Colab%20CLI-F9AB00.svg?style=flat&logo=googlecolab&logoColor=white)](docs/COLAB_CLI_WINDOWS_GUIDE.md)
 [![FastAPI](https://img.shields.io/badge/Serving-FastAPI-009688.svg?style=flat&logo=fastapi&logoColor=white)](tdc_studio/serving/)
@@ -38,7 +38,7 @@
 flowchart LR
     Agent["🤖 <b>AI Agent / LLM</b><br/>• Claude / Antigravity<br/>• Cursor / Copilot<br/>• 자율 의사결정"]
     MCP["🔌 <b>TDC MCP Server</b><br/>• 8대 Agentic Tools<br/>• 25-ADMET / PBPK<br/>• Retro* / Dossier"]
-    Local["💻 <b>Local Workstation</b><br/>• Python 3.11 (uv)<br/>• Ruff 린트 & 215 테스트<br/>• CLI 1-Step 드라이런"]
+    Local["💻 <b>Local Workstation</b><br/>• Python 3.11 (uv)<br/>• Ruff 린트 & 283 테스트<br/>• CLI 1-Step 드라이런"]
     Colab["☁️ <b>Cloud GPU Worker</b><br/>• Ephemeral VM (T4 / A100)<br/>• TDC Multi-Task & HPO<br/>• W&B 실시간 실험 추적"]
     Serving["🚀 <b>Production Serving</b><br/>• Docker (Python 3.11-slim)<br/>• FastAPI (/predict/pbpk, /dti)<br/>• 원클릭 IND Dossier (HTML)"]
 
@@ -79,7 +79,7 @@ tdc-studio/
 ├── skills/                      # AI Agent 전용 스킬 정의서 (Antigravity, Claude Code, Devin 등)
 │   └── tdc-studio/
 │       └── SKILL.md
-└── tests/                       # 215+ 회귀 및 단위 테스트 (Zero-training 원칙)
+└── tests/                       # 283개 회귀 및 단위 테스트 (Zero-training 원칙)
 ```
 
 ---
@@ -182,7 +182,7 @@ uv sync --extra dev
 # 1. Ruff 정적 분석 검사
 uv run ruff check tdc_studio tests
 
-# 2. 단위 테스트 실행 (215개 전체 테스트 무결성 확인)
+# 2. 단위 테스트 실행 (283개 전체 테스트 무결성 확인)
 uv run pytest -v
 ```
 

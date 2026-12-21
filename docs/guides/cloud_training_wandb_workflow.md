@@ -126,7 +126,7 @@ uv run python scripts/sync_wandb_models.py --project tdc-studio/tdc-learning --o
 .\scripts\colab_switch.ps1 list
 
 # 2. 백업 계정으로 활성화
-.\scripts\colab_switch.ps1 use munhyoungdo@gmail.com
+.\scripts\colab_switch.ps1 use account-a@example.com
 
 # 3. 새로운 GPU 세션 생성 (필요 시)
 colab new --gpu=T4 sota-training

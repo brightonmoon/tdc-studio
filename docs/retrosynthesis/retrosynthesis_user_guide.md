@@ -3,7 +3,7 @@
 > **문서 버전:** v2.3.0  
 > **최종 갱신일:** 2026-10-03  
 > **대상 독자:** 화학정보학 연구원, AI 모델러, 플랫폼 엔지니어, 자율 AI 에이전트 개발자  
-> **관련 모듈 위치:** [`tdc_studio/retrosynthesis/`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tdc_studio/retrosynthesis)  
+> **관련 모듈 위치:** [`tdc_studio/retrosynthesis/`](../../tdc_studio/retrosynthesis)  
 
 ---
 
@@ -45,13 +45,13 @@ uv run pytest tests/test_retro_models.py tests/test_retro_planner.py tests/test_
 ### 2.2 모듈별 개별 단위 테스트
 | 테스트 파일 | 검증 대상 | 실행 명령어 |
 | :--- | :--- | :--- |
-| [`tests/test_retro_cost_conditions.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_cost_conditions.py) | 시약 DB 어댑터, 실험 조건 추천, TCS 원가/SCS 난이도 산출 | `uv run pytest tests/test_retro_cost_conditions.py` |
-| [`tests/test_retro_planner.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_planner.py) | RetroPlanner 파이프라인, 데이터 구조, 단일 경로 탐색 | `uv run pytest tests/test_retro_planner.py` |
-| [`tests/test_retro_top_k.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_top_k.py) | Multi-Step Top-K 탐색, 다양성 클러스터링, 시약 차단(Blacklist) | `uv run pytest tests/test_retro_top_k.py` |
-| [`tests/test_retro_models.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_models.py) | Seq2Seq Transformer, RuleRetroPolicy, ForwardVerifier, YieldPredictor | `uv run pytest tests/test_retro_models.py` |
-| [`tests/test_retro_serving.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_serving.py) | 서빙 API 엔드포인트 (`/retrosynthesis/plan`, `/single-step`) | `uv run pytest tests/test_retro_serving.py` |
-| [`tests/test_retro_metrics.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retro_metrics.py) | USPTO-50K 벤치마크 지표(Top-k Accuracy, Round-Trip) | `uv run pytest tests/test_retro_metrics.py` |
-| [`tests/test_retrosyn_data.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/tests/test_retrosyn_data.py) | TDC USPTO-50K 데이터 로더, 분할 비율, 화학 토크나이저 | `uv run pytest tests/test_retrosyn_data.py` |
+| [`tests/test_retro_cost_conditions.py`](../../tests/test_retro_cost_conditions.py) | 시약 DB 어댑터, 실험 조건 추천, TCS 원가/SCS 난이도 산출 | `uv run pytest tests/test_retro_cost_conditions.py` |
+| [`tests/test_retro_planner.py`](../../tests/test_retro_planner.py) | RetroPlanner 파이프라인, 데이터 구조, 단일 경로 탐색 | `uv run pytest tests/test_retro_planner.py` |
+| [`tests/test_retro_top_k.py`](../../tests/test_retro_top_k.py) | Multi-Step Top-K 탐색, 다양성 클러스터링, 시약 차단(Blacklist) | `uv run pytest tests/test_retro_top_k.py` |
+| [`tests/test_retro_models.py`](../../tests/test_retro_models.py) | Seq2Seq Transformer, RuleRetroPolicy, ForwardVerifier, YieldPredictor | `uv run pytest tests/test_retro_models.py` |
+| [`tests/test_retro_serving.py`](../../tests/test_retro_serving.py) | 서빙 API 엔드포인트 (`/retrosynthesis/plan`, `/single-step`) | `uv run pytest tests/test_retro_serving.py` |
+| [`tests/test_retro_metrics.py`](../../tests/test_retro_metrics.py) | USPTO-50K 벤치마크 지표(Top-k Accuracy, Round-Trip) | `uv run pytest tests/test_retro_metrics.py` |
+| [`tests/test_retrosyn_data.py`](../../tests/test_retrosyn_data.py) | TDC USPTO-50K 데이터 로더, 분할 비율, 화학 토크나이저 | `uv run pytest tests/test_retrosyn_data.py` |
 
 ### 2.3 빠른 키워드 필터링 실행 팁
 ```powershell
@@ -78,14 +78,14 @@ uv run ruff check tdc_studio/retrosynthesis tests/test_retro*
    colab run -s retro_bench
    ```
 3. **워크스페이스 번들링 및 학습 스크립트 원격 실행**:
-   [`scripts/colab_exec.ps1`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/scripts/colab_exec.ps1) 스크립트를 사용하여 로컬 코드를 원격 Colab 환경에 동기화하고 학습을 시작합니다.
+   [`scripts/colab_exec.ps1`](../../scripts/colab_exec.ps1) 스크립트를 사용하여 로컬 코드를 원격 Colab 환경에 동기화하고 학습을 시작합니다.
    ```powershell
    .\scripts\colab_exec.ps1 -Session retro_bench -FilePath scripts\colab_train_retro.py --epochs 5 --batch-size 64
    ```
 4. **학습 체크포인트 동기화**:
    학습이 완료되면 원격 VM에서 로컬 가중치 디렉터리로 다운로드합니다.
-   - 가중치 저장 위치: [`models/retrosynthesis/seq2seq_retro_uspto50k.pt`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/models/retrosynthesis/seq2seq_retro_uspto50k.pt)
-   - 벤치마크 메트릭 요약: [`models/retrosynthesis/benchmark_summary.yaml`](file:///C:/Users/xps/orca/workspaces/tdc-studio/retrosynthesis/models/retrosynthesis/benchmark_summary.yaml)
+   - 가중치 저장 위치: [`models/retrosynthesis/seq2seq_retro_uspto50k.pt`](../../models/retrosynthesis/seq2seq_retro_uspto50k.pt)
+   - 벤치마크 메트릭 요약: [`models/retrosynthesis/benchmark_summary.yaml`](../../models/retrosynthesis/benchmark_summary.yaml)
 5. **세션 종료 (GPU 크레딧 절약)**:
    ```powershell
    colab stop -s retro_bench

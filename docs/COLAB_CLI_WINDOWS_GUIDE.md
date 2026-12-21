@@ -14,9 +14,9 @@
 
 ### 1.2. TDC-Studio의 3중 이식 레이어
 이를 해결하기 위해 본 프로젝트에서는 3개 계층으로 기능을 완전 이식하였습니다:
-1. **Python 코어 프레임워크 API**: [`ColabAccountManager`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/remote/colab_account.py), [`ColabRunner`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/remote/colab_runner.py)
+1. **Python 코어 프레임워크 API**: [`ColabAccountManager`](../tdc_studio/remote/colab_account.py), [`ColabRunner`](../tdc_studio/remote/colab_runner.py)
 2. **프로젝트 CLI**: `tdc-studio remote accounts`, `tdc-studio remote switch`, `tdc-studio remote run/exec`
-3. **PowerShell 스크립트 도구**: [`scripts/colab_switch.ps1`](file:///C:/Users/xps/orca/workspaces/tdc-studio/scripts/colab_switch.ps1), [`scripts/colab_exec.ps1`](file:///C:/Users/xps/orca/workspaces/tdc-studio/scripts/colab_exec.ps1)
+3. **PowerShell 스크립트 도구**: [`scripts/colab_switch.ps1`](../scripts/colab_switch.ps1), [`scripts/colab_exec.ps1`](../scripts/colab_exec.ps1)
 
 ---
 
@@ -47,7 +47,7 @@ uv run tdc-studio remote accounts
 
 #### 계정 전환
 ```bash
-uv run tdc-studio remote switch use munhyoungdo@gmail.com
+uv run tdc-studio remote switch use account-a@example.com
 ```
 
 #### 현재 로그인 세션을 새 이름으로 저장
@@ -71,7 +71,7 @@ uv run tdc-studio remote switch delete sub1
 uv run tdc-studio remote run --gpu t4 --command "tdc-studio train --config configs/config.yaml"
 
 # 특정 계정을 지정하여 실행
-uv run tdc-studio remote run --gpu a100 --account munhyoungdo@gmail.com --command "tdc-studio train"
+uv run tdc-studio remote run --gpu a100 --account account-a@example.com --command "tdc-studio train"
 ```
 
 #### 활성 세션에 인자 주입 원격 실행 (`exec`)
@@ -90,7 +90,7 @@ PowerShell 터미널에서 단독으로 빠르게 계정 및 원격 실행을 �
 .\scripts\colab_switch.ps1 list
 
 # 2. 특정 계정 활성화
-.\scripts\colab_switch.ps1 use munhyoungdo@gmail.com
+.\scripts\colab_switch.ps1 use account-a@example.com
 
 # 3. 현재 로그인 저장
 .\scripts\colab_switch.ps1 save main
@@ -117,12 +117,12 @@ active = mgr.get_active_account()
 print(f"Active Account: {active}")
 
 # 계정 전환
-mgr.use_account("munhyoungdo@gmail.com")
+mgr.use_account("account-a@example.com")
 
 # 2. GPU 러너 구동 (Quota 에러 시 자동 계정 회전)
 runner = ColabRunner(
     gpu_type="T4",
-    account="munhyoungdo@gmail.com",
+    account="account-a@example.com",
     auto_switch_on_quota=True,  # TooManyAssignmentsError 발생 시 다른 계정으로 자동 전환 및 재시도
 )
 
@@ -136,9 +136,9 @@ exit_code = runner.run_remote_job("tdc-studio train --config configs/config.yaml
 
 | 파일 경로 | 설명 |
 |-----------|------|
-| [`tdc_studio/remote/colab_account.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/remote/colab_account.py) | 다중 계정 토큰 해시 비교, 스위칭, 신규 인증, 자동 순환 코어 모듈 |
-| [`tdc_studio/remote/colab_runner.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/remote/colab_runner.py) | Windows UTF-8 프로세스 제어, Quota 에러 탐지 & 재시도, `sys.argv` 주입 래퍼 |
-| [`scripts/colab_switch.ps1`](file:///C:/Users/xps/orca/workspaces/tdc-studio/scripts/colab_switch.ps1) | 계정 전환 전용 PowerShell 스크립트 |
-| [`scripts/colab_exec.ps1`](file:///C:/Users/xps/orca/workspaces/tdc-studio/scripts/colab_exec.ps1) | `colab exec` 인자 주입용 PowerShell 스크립트 |
-| [`tests/test_colab_account.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tests/test_colab_account.py) | 계정 관리자 단위 테스트 |
-| [`tests/test_remote_runner.py`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tests/test_remote_runner.py) | 원격 실행, 인자 주입 및 에러 탐지 단위 테스트 |
+| [`tdc_studio/remote/colab_account.py`](../tdc_studio/remote/colab_account.py) | 다중 계정 토큰 해시 비교, 스위칭, 신규 인증, 자동 순환 코어 모듈 |
+| [`tdc_studio/remote/colab_runner.py`](../tdc_studio/remote/colab_runner.py) | Windows UTF-8 프로세스 제어, Quota 에러 탐지 & 재시도, `sys.argv` 주입 래퍼 |
+| [`scripts/colab_switch.ps1`](../scripts/colab_switch.ps1) | 계정 전환 전용 PowerShell 스크립트 |
+| [`scripts/colab_exec.ps1`](../scripts/colab_exec.ps1) | `colab exec` 인자 주입용 PowerShell 스크립트 |
+| [`tests/test_colab_account.py`](../tests/test_colab_account.py) | 계정 관리자 단위 테스트 |
+| [`tests/test_remote_runner.py`](../tests/test_remote_runner.py) | 원격 실행, 인자 주입 및 에러 탐지 단위 테스트 |

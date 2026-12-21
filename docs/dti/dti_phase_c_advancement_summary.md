@@ -1,7 +1,7 @@
 # TDC-Studio DTI Phase C 고도화 완료 보고서 (Tasks F-1, F-2, F-3)
 
 > **작성 일자**: 2026-09-27  
-> **수행 환경**: Google Colab GPU (`munhyeongdo4@gmail.com`, 세션 `dti-gpu`, Tesla T4 14.6 GB VRAM)  
+> **수행 환경**: Google Colab GPU (`account-b@example.com`, 세션 `dti-gpu`, Tesla T4 14.6 GB VRAM)  
 > **평가 데이터셋**: TDC `BindingDB_Kd` (Cold-Drug Split: Train 34,701 / Valid 7,217 / Test 10,356)  
 
 ---

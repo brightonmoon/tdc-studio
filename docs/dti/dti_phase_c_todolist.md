@@ -9,7 +9,7 @@
 ## 📌 완료된 고도화 및 서빙 연동 작업 요약
 
 ### 1. Phase C 모델 고도화 (2026-09-27 완수)
-Google Colab 격리 환경(`munhyeongdo4@gmail.com`, 세션 `dti-gpu`, Tesla T4 14.6GB VRAM)에서 전체 파이프라인 검증 및 학습을 완수함.
+Google Colab 격리 환경(`account-b@example.com`, 세션 `dti-gpu`, Tesla T4 14.6GB VRAM)에서 전체 파이프라인 검증 및 학습을 완수함.
 
 | 과제 ID | 작업명 | 상태 | 주요 성과 및 산출물 |
 | :--- | :--- | :---: | :--- |
@@ -43,7 +43,7 @@ Google Colab 격리 환경(`munhyeongdo4@gmail.com`, 세션 `dti-gpu`, Tesla T4 
 | :--- | :--- | :---: | :--- |
 | **Task T-1** | 프로덕션 서빙 API에 XAI 2D Contact Map 엔드포인트 연동 (P1) | **완료** | • `tdc_studio/serving/xai_utils.py` 신설 (Top-K 잔기/원자 어텐션 추출 및 PyMOL 명령어 자동 생성)<br>• `DTIInferenceRequest`에 `return_contact_map`, `top_k_residues`, `return_full_matrix` 연동<br>• `POST /predict/dti` 응답에 `top_contact_residues`, `top_contact_atoms`, `pymol_commands` 직렬화 반환 |
 | **Task T-2** | Multi-Affinity Multi-Task 서빙 파이프라인 정식 연동 (P2) | **완료** | • `POST /predict/dti/multi-affinity` 및 별칭 `/predict/dti/multi` 신설<br>• $K_d, K_i, \text{IC}_{50}$ 3종 동시 예측 및 물리화학적 Cheng-Prusoff 정합성 검증 엔진(ACS) 구현<br>• 다중 태스크 정규화 역변환 파이프라인(`DTIMultiAffinityPipeline`) 구현 및 단위 테스트 통과 |
-| **Task T-3** | Colab 세션 유휴 자원 정리 및 자동 회수 가이드 (P3) | **완료** | • `munhyeongdo4@gmail.com` 전용 `scripts/colab_cleanup.ps1` 작성 (`list`, `stop`, `prune`, `-All`, `-Force`)<br>• 격리 프로파일(`C:\Users\xps\.colab_munhyeongdo4`) 연동 및 Stale 세션/임시 번들 자동 소거 기능 구현 |
+| **Task T-3** | Colab 세션 유휴 자원 정리 및 자동 회수 가이드 (P3) | **완료** | • `account-b@example.com` 전용 `scripts/colab_cleanup.ps1` 작성 (`list`, `stop`, `prune`, `-All`, `-Force`)<br>• 격리 프로파일(`C:\Users\xps\.colab_munhyeongdo4`) 연동 및 Stale 세션/임시 번들 자동 소거 기능 구현 |
 
 ---
 

@@ -7,7 +7,7 @@ TDC-Studio는 **느슨한 결합(Loose Coupling)**과 **레지스트리 패턴(R
 ## 1. 신규 모델 아키텍처 추가 (Add New Model)
 
 ### 단계 1: 모델 클래스 작성 및 데코레이터 등록
-`tdc_studio/models/` 아래에 새로운 파이썬 파일을 생성하고 [`@MODELS.register`](file:///C:/Users/xps/orca/workspaces/tdc-studio/tdc_studio/core/registry.py) 데코레이터를 붙입니다:
+`tdc_studio/models/` 아래에 새로운 파이썬 파일을 생성하고 [`@MODELS.register`](../tdc_studio/core/registry.py) 데코레이터를 붙입니다:
 
 ```python
 # tdc_studio/models/graph/my_gin.py

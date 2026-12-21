@@ -13,7 +13,7 @@ This file sets foundational rules and behavioral constraints for all AI coding a
 
 ### 2. Mandatory Skill Usage: `tdc-colab-wandb-training`
 Whenever the user requests model training, fine-tuning, or benchmark execution:
-- **Activate and follow**: [`.agents/skills/tdc-colab-wandb-training/SKILL.md`](file:///C:/Users/xps/orca/workspaces/tdc-studio/.agents/skills/tdc-colab-wandb-training/SKILL.md)
+- **Activate and follow**: [`.agents/skills/tdc-colab-wandb-training/SKILL.md`](.agents/skills/tdc-colab-wandb-training/SKILL.md)
 - **Use the standardized pipeline runner**:
   ```bash
   uv run python scripts/run_training_pipeline.py --config <CONFIG_PATH>

@@ -2,8 +2,8 @@
 
 > **프로젝트:** `brightonmoon/ADMET` (TDC-Studio)  
 > **기준 일자:** 2026-09-28  
-> **W&B 추적 프로젝트:** `tdc-studio/tdc-learning` (User: `munhyoungdo`)  
-> **Google Colab 전용 계정:** `munhyoungdo@gmail.com`  
+> **W&B 추적 프로젝트:** `tdc-studio/tdc-learning`  
+> **Google Colab 전용 계정:** `account-a@example.com`  
 > **품질 게이트 기준:** Bemis-Murcko Scaffold Split 100% 엄격 적용, Zero-Data Leakage, 단위 테스트 100% 통과
 
 ---
@@ -68,10 +68,10 @@ Phase 2B (Epoch 6~25): Unfreeze full model with decayed lr = 5e-5, early stop pa
    - Step 1: `Tox(name='hERG_Karim')` 로딩 및 Scaffold Split 분할. Stage 1 수렴 후 `models/checkpoint_herg_stage1/best_model.pt` 저장.
    - Step 2: `Tox(name='hERG')` 로딩, Stage 1 가중치 로드, 백본 고정(`param.requires_grad = False`) $\to$ 상위 레이어 순차 해제.
    - Test Set 평가: AUROC, Accuracy, Balanced ACC, MCC, F1-Score 자동 산출.
-3. **Colab GPU 실행 명령 (계정: `munhyoungdo@gmail.com`):**
+3. **Colab GPU 실행 명령 (계정: `account-a@example.com`):**
    ```powershell
    # 1. 활성 계정 확인 및 전환
-   powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use munhyoungdo@gmail.com
+   powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use account-a@example.com
 
    # 2. hERG 2-Stage 학습 실행 (T4/A100 GPU)
    powershell -ExecutionPolicy Bypass -File .\scripts\colab_exec.ps1 -Session tdc-studio-safety -FilePath deploy\train_herg_2stage.py
@@ -119,7 +119,7 @@ $$\text{FL}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t + \epsilon), \quad \gamma
 - **입력:** D-MPNN 분자 그래프 (14노드, 6엣지) + RDKit 210 Descriptors + 100-dim Ashby-Tennant Alerts.
 - **학습:** Focal Loss ($\gamma=2.0$), Cosine Annealing LR ($1\times 10^{-3} \to 1\times 10^{-5}$), 40 에포크.
 - **목표 지표:** Test AUROC $0.50 \to \mathbf{\ge 0.86 \sim 0.88}$ (ADMETlab 3.0 공식 벤치마크: $0.882 \pm 0.007$, ACC $\ge 0.785$).
-- **실행 명령 (Colab GPU: `munhyoungdo@gmail.com`):**
+- **실행 명령 (Colab GPU: `account-a@example.com`):**
   ```powershell
   powershell -ExecutionPolicy Bypass -File .\scripts\colab_exec.ps1 -Session tdc-studio-safety -FilePath deploy\train_ames_standalone.py
   ```
@@ -158,7 +158,7 @@ flowchart LR
 - **스크립트:** `deploy/train_clearance_cascade.py`, `tdc_studio/models/hybrid/clearance_cascading.py`
 - **타깃 메트릭:** Spearman Rank Loss 직접 최적화 (LambdaMART / Huber loss 결합).
 - **목표 성능:** `clearance_hepatocyte_az` Test Spearman $\rho = 0.3356 \to \mathbf{\ge 0.45 \sim 0.50}$ (TDC 리더보드 목표치 $0.403 \pm 0.025$ 돌파).
-- **실행 명령 (Colab GPU: `munhyoungdo@gmail.com`):**
+- **실행 명령 (Colab GPU: `account-a@example.com`):**
   ```powershell
   powershell -ExecutionPolicy Bypass -File .\scripts\colab_exec.ps1 -Session tdc-studio-admet -FilePath deploy\train_clearance_cascade.py
   ```
@@ -207,7 +207,7 @@ flowchart LR
 │  (Target: Test R² ≥ 0.850, RMSE ≤ 0.45, Pearson r ≥ 0.93)│
 └────────────────────────────────────────────────────────┘
 ```
-- **실행 명령 (Colab GPU: `munhyoungdo@gmail.com`):**
+- **실행 명령 (Colab GPU: `account-a@example.com`):**
   ```powershell
   powershell -ExecutionPolicy Bypass -File .\scripts\colab_exec.ps1 -Session tdc-studio-admet -FilePath deploy\train_lipo_stacking.py
   ```
@@ -323,10 +323,10 @@ class UnifiedADMETPipeline:
 
 ---
 
-## 4. Google Colab GPU 실행 가이드 (계정: `munhyoungdo@gmail.com`)
+## 4. Google Colab GPU 실행 가이드 (계정: `account-a@example.com`)
 
 ### 1. 계정 인증 및 세션 분리 원칙
-- **지정 계정:** `munhyoungdo@gmail.com`
+- **지정 계정:** `account-a@example.com`
 - **세션 명칭 거버넌스:**
   - `tdc-studio-safety`: Task E-1 (hERG), Task E-2 (AMES) 전용 세션
   - `tdc-studio-admet`: Task E-3 (Clearance), Task E-4 (Lipophilicity) 전용 세션
@@ -336,9 +336,9 @@ class UnifiedADMETPipeline:
 
 ```powershell
 # ==============================================================================
-# Step 0: Colab 계정 활성화 (munhyoungdo@gmail.com)
+# Step 0: Colab 계정 활성화 (account-a@example.com)
 # ==============================================================================
-powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use munhyoungdo@gmail.com
+powershell -ExecutionPolicy Bypass -File .\scripts\colab_switch.ps1 use account-a@example.com
 colab list  # 연결 상태 및 쿼터 확인
 
 # ==============================================================================

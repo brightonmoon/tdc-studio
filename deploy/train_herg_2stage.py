@@ -1,6 +1,6 @@
 """Task E-1: hERG 2-Stage Transfer Training (Karim 13.4k Pretrain -> Wang 648 Finetune).
 
-Executes on Google Colab GPU (Account: munhyoungdo@gmail.com, Session: tdc-studio-safety)
+Executes on Google Colab GPU (Account: account-a@example.com, Session: tdc-studio-safety)
 or locally with --dry-run.
 """
 

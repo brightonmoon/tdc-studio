@@ -1,4 +1,8 @@
 # colab_exec.ps1 - Run colab exec with command-line arguments on Windows PowerShell
+#
+# Optional setting (environment variable):
+#   COLAB_PROFILE_DIR  Isolated Colab CLI profile folder, e.g. "$HOME\.colab_<name>".
+#                      If unset, every "$HOME\.colab_*" folder is searched for the session.
 param(
     [Parameter(Position = 0, Mandatory = $true)]
     [string]$Session,
@@ -15,11 +19,22 @@ if (-not (Test-Path $FilePath)) {
     exit 1
 }
 
-# If isolated profile contains the session, use it; otherwise use active profile from colab_switch.ps1
-$isolatedProfile = "C:\Users\xps\.colab_munhyeongdo4"
-$isolatedSessions = Join-Path $isolatedProfile ".config\colab-cli\sessions.json"
-if ((Test-Path $isolatedSessions) -and ((Get-Content $isolatedSessions -Raw) -match [regex]::Escape($Session))) {
-    $env:USERPROFILE = $isolatedProfile
+# If an isolated profile contains the session, use it; otherwise use active profile from colab_switch.ps1
+if ($env:COLAB_PROFILE_DIR) {
+    if (-not (Test-Path $env:COLAB_PROFILE_DIR -PathType Container)) {
+        Write-Error "COLAB_PROFILE_DIR points to '$env:COLAB_PROFILE_DIR', which does not exist. Set it to your Colab profile folder."
+        exit 1
+    }
+    $isolatedProfiles = @($env:COLAB_PROFILE_DIR)
+} else {
+    $isolatedProfiles = @(Get-ChildItem -Path $HOME -Directory -Force -Filter ".colab_*" | ForEach-Object { $_.FullName })
+}
+foreach ($isolatedProfile in $isolatedProfiles) {
+    $isolatedSessions = Join-Path $isolatedProfile ".config\colab-cli\sessions.json"
+    if ((Test-Path $isolatedSessions) -and ((Get-Content $isolatedSessions -Raw) -match [regex]::Escape($Session))) {
+        $env:USERPROFILE = $isolatedProfile
+        break
+    }
 }
 # 1. Read original python script content
 $originalCode = [System.IO.File]::ReadAllText($FilePath, [System.Text.Encoding]::UTF8)

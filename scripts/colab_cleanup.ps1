@@ -1,5 +1,9 @@
 # colab_cleanup.ps1 - Colab Resource Cleanup & Automated Session Reclaim
-# Target Account: munhyeongdo4@gmail.com
+#
+# Optional settings (environment variables):
+#   COLAB_PROFILE_DIR  Isolated Colab CLI profile folder, e.g. "$HOME\.colab_<name>".
+#                      If unset, a single "$HOME\.colab_*" folder is used automatically.
+#   COLAB_ACCOUNT      Account label shown in messages. Defaults to the profile name.
 param(
     [Parameter(Position = 0)]
     [ValidateSet("list", "stop", "prune")]
@@ -12,14 +16,30 @@ param(
     [switch]$Force
 )
 
-# 1. Enforce Colab CLI profile isolation to munhyeongdo4 account
-$TargetAccount = "munhyeongdo4@gmail.com"
-$ProfileDir = "C:\Users\xps\.colab_munhyeongdo4"
-
-if (-not (Test-Path $ProfileDir)) {
-    Write-Warning "Profile directory '$ProfileDir' not found. Falling back to default USERPROFILE."
+# 1. Resolve the isolated Colab CLI profile
+$ProfileDir = $env:COLAB_PROFILE_DIR
+if ($ProfileDir) {
+    if (-not (Test-Path $ProfileDir -PathType Container)) {
+        Write-Error "COLAB_PROFILE_DIR points to '$ProfileDir', which does not exist. Set it to your Colab profile folder."
+        exit 1
+    }
 } else {
+    $profiles = @(Get-ChildItem -Path $HOME -Directory -Force -Filter ".colab_*")
+    if ($profiles.Count -gt 1) {
+        # Do not guess: stopping sessions under the wrong account cannot be undone
+        Write-Error "Several Colab profiles found ($($profiles.Name -join ', ')). Choose one first, e.g. `$env:COLAB_PROFILE_DIR = '$($profiles[0].FullName)'"
+        exit 1
+    }
+    if ($profiles.Count -eq 1) { $ProfileDir = $profiles[0].FullName }
+}
+
+$TargetAccount = $env:COLAB_ACCOUNT
+if ($ProfileDir) {
     $env:USERPROFILE = $ProfileDir
+    if (-not $TargetAccount) { $TargetAccount = (Split-Path $ProfileDir -Leaf) -replace '^\.colab_', '' }
+} else {
+    Write-Warning "No isolated Colab profile found. Using the default login. To use another profile, set COLAB_PROFILE_DIR to its folder."
+    if (-not $TargetAccount) { $TargetAccount = "default login" }
 }
 
 function Show-Header {

@@ -102,6 +102,15 @@ PowerShell 터미널에서 단독으로 빠르게 계정 및 원격 실행을 �
 .\scripts\colab_exec.ps1 <SESSION_ID> deploy/colab_runner_job.py "tdc-studio train"
 ```
 
+#### 격리 프로필 설정 (선택)
+
+`colab_exec.ps1`, `colab_cleanup.ps1`, `run_training_pipeline.py`는 홈 폴더의 `.colab_*` 프로필을 자동으로 찾습니다. 다른 위치를 쓰거나 프로필이 여러 개라면 직접 지정하세요. `colab_cleanup.ps1`은 프로필이 여러 개인데 지정하지 않으면 실행을 멈춥니다.
+
+```powershell
+$env:COLAB_PROFILE_DIR = "$HOME\.colab_<name>"   # 사용할 프로필 폴더
+$env:COLAB_ACCOUNT = "<label>"                   # (선택) colab_cleanup.ps1 화면에 표시할 계정 이름
+```
+
 ---
 
 ### 방법 C. Python 코드 레벨 연동

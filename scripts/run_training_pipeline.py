@@ -54,16 +54,30 @@ def check_wandb_status() -> tuple[bool, Optional[str]]:
         return bool(key), None
 
 
+def get_isolated_colab_profiles() -> list[Path]:
+    """Return isolated Colab CLI profile folders.
+
+    Uses COLAB_PROFILE_DIR when set, otherwise every ``~/.colab_*`` folder.
+    """
+    configured = os.environ.get("COLAB_PROFILE_DIR")
+    if configured:
+        profile = Path(configured)
+        if not profile.is_dir():
+            raise SystemExit(
+                f"COLAB_PROFILE_DIR points to '{profile}', which does not exist. "
+                "Set it to your Colab profile folder."
+            )
+        return [profile]
+    return sorted(p for p in Path.home().glob(".colab_*") if p.is_dir())
+
+
 def get_active_colab_session() -> Optional[str]:
     """Retrieve active Colab session identifier from colab-cli sessions.json or cli."""
     import json
 
     # 1. Check local config sessions.json directly for registered session keys
-    home = Path.home()
-    config_paths = [
-        home / ".config" / "colab-cli" / "sessions.json",
-        Path(r"C:\Users\xps\.colab_munhyeongdo4\.config\colab-cli\sessions.json"),
-    ]
+    profiles = [Path.home(), *get_isolated_colab_profiles()]
+    config_paths = [p / ".config" / "colab-cli" / "sessions.json" for p in profiles]
     for cp in config_paths:
         if cp.exists():
             try:

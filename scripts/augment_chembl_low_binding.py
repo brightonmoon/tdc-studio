@@ -8,6 +8,7 @@ aggregates duplicate SMILES, and generates high-quality low-binding augmented da
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -15,8 +16,11 @@ import pandas as pd
 from rdkit import Chem
 from tdc.single_pred import ADME
 
+# Set CHEMBL_API_SCRIPT to the location of chembl_api.py if it is not in the default folder.
 CHEMBL_SCRIPT_PATH = Path(
-    r"C:\Users\xps\.gemini\config\plugins\science\skills\chembl_database\scripts\chembl_api.py"
+    os.environ.get("CHEMBL_API_SCRIPT")
+    or Path.home()
+    / ".gemini/config/plugins/science/skills/chembl_database/scripts/chembl_api.py"
 )
 
 
@@ -46,6 +50,12 @@ def fetch_chembl_batches(
         if out_file.exists() and out_file.stat().st_size > 1000:
             print(f"Batch at offset {offset} already cached: {out_file.name}")
             continue
+
+        if not CHEMBL_SCRIPT_PATH.is_file():
+            raise SystemExit(
+                f"chembl_api.py not found at '{CHEMBL_SCRIPT_PATH}'. "
+                "Set the CHEMBL_API_SCRIPT environment variable to its full path."
+            )
 
         print(f"Fetching ChEMBL PPB batch: offset={offset}, limit={batch_size}...")
         cmd = [
